@@ -1,0 +1,42 @@
+<div class="home-container">
+  <header class="hero">
+    <h1 class="hero-title">
+      <span class="hero-icon">🌟</span>
+      Astronaut Career Tracking System
+    </h1>
+    <p class="hero-subtitle">
+      Managing astronaut assignments and personnel records with precision
+    </p>
+  </header>
+
+  <div class="cards-container">
+    <div class="card" *ngFor="let card of cards" [routerLink]="card.route">
+      <div class="card-icon" [style.background]="card.color">
+        {{ card.icon }}
+      </div>
+      <h2 class="card-title">{{ card.title }}</h2>
+      <p class="card-description">{{ card.description }}</p>
+      <button class="card-button" [style.background]="card.color">
+        View Details →
+      </button>
+    </div>
+  </div>
+
+  <section class="info-section">
+    <h2>System Overview</h2>
+    <div class="info-grid">
+      <div class="info-item">
+        <h3>📋 Personnel Records</h3>
+        <p>Maintain a comprehensive database of all personnel</p>
+      </div>
+      <div class="info-item">
+        <h3>🎖️ Duty Tracking</h3>
+        <p>Monitor current and historical astronaut assignments</p>
+      </div>
+      <div class="info-item">
+        <h3>📊 Career Management</h3>
+        <p>Track career progression and retirement status</p>
+      </div>
+    </div>
+  </section>
+</div>

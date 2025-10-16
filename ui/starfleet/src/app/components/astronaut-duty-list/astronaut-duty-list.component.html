@@ -1,0 +1,85 @@
+
+<div class="container">
+  <div class="header">
+    <h1>🚀 Astronaut Duties</h1>
+    <button class="btn-add" (click)="openForm()">
+      <span class="btn-icon">+</span>
+      Add Duty
+    </button>
+  </div>
+
+  <div class="search-section">
+    <div class="search-box">
+      <input 
+        type="text" 
+        [(ngModel)]="searchName" 
+        placeholder="Enter astronaut name..."
+        (keyup.enter)="searchDuties()"
+        class="search-input"
+      />
+      <button class="btn-search" (click)="searchDuties()">
+        🔍 Search
+      </button>
+    </div>
+  </div>
+
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <div class="loading" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading duties...</p>
+  </div>
+
+  <div class="duties-list" *ngIf="!isLoading && hasSearched && duties.length > 0">
+    <div class="duty-card" *ngFor="let duty of duties" [class.current-duty]="isCurrentDuty(duty)">
+      <div class="duty-header">
+        <div class="duty-badge" [class.active]="isCurrentDuty(duty)">
+          {{ isCurrentDuty(duty) ? 'CURRENT' : 'PAST' }}
+        </div>
+        <h3 class="duty-title">{{ duty.dutyTitle }}</h3>
+      </div>
+      
+      <div class="duty-details">
+        <div class="detail-row">
+          <span class="detail-label">👤 Astronaut ID:</span>
+          <span class="detail-value">{{ duty.personId || 'Unknown' }}</span>
+        </div>
+        
+        <div class="detail-row">
+          <span class="detail-label">⭐ Rank:</span>
+          <span class="detail-value">{{ duty.rank }}</span>
+        </div>
+        
+        <div class="detail-row">
+          <span class="detail-label">📅 Start Date:</span>
+          <span class="detail-value">{{ formatDate(duty.dutyStartDate) }}</span>
+        </div>
+        
+        <div class="detail-row">
+          <span class="detail-label">📅 End Date:</span>
+          <span class="detail-value">{{ formatDate(duty.dutyEndDate) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && hasSearched && duties.length === 0">
+    <div class="empty-icon">🔍</div>
+    <h2>No Duties Found</h2>
+    <p>No astronaut duties found for "{{ searchName }}"</p>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && !hasSearched">
+    <div class="empty-icon">🚀</div>
+    <h2>Search for Astronaut Duties</h2>
+    <p>Enter an astronaut's name above to view their duty assignments</p>
+  </div>
+
+  <app-astronaut-duty-form
+    [isOpen]="isFormOpen"
+    (close)="closeForm()"
+    (submit)="onSubmitDuty($event)">
+  </app-astronaut-duty-form>
+</div>

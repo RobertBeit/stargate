@@ -1,0 +1,32 @@
+<div class="modal-overlay" *ngIf="isOpen" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>{{ getTitle() }}</h2>
+      <button class="close-btn" (click)="onClose()">&times;</button>
+    </div>
+    
+    <form>
+      <div class="form-group">
+        <label for="personName">Name</label>
+        <input
+          type="text"
+          id="personName"
+          [(ngModel)]="personName"
+          name="personName"
+          placeholder="Enter person's name"
+          required
+          [disabled]="isSubmitting"
+        />
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="onClose()" [disabled]="isSubmitting">
+          Cancel
+        </button>
+        <button type="button" class="btn btn-primary" (click)="onSubmit()" [disabled]="!personName.trim() || isSubmitting">
+          {{ getButtonText() }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,68 @@
+<div class="container">
+  <div class="header">
+    <h1>👥 People Management</h1>
+    <button class="btn-add" (click)="openCreateForm()">
+      <span class="btn-icon">+</span>
+      Add Person
+    </button>
+  </div>
+
+  <div class="search-section">
+    <div class="search-box">
+      <input 
+        type="text" 
+        [(ngModel)]="searchName" 
+        placeholder="Search by name..."
+        (keyup.enter)="searchPerson()"
+        class="search-input"
+      />
+      <button class="btn-search" (click)="searchPerson()">
+        🔍 Search
+      </button>
+      <button class="btn-clear" (click)="clearSearch()" *ngIf="searchName">
+        ✕ Clear
+      </button>
+    </div>
+  </div>
+
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <div class="loading" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading people...</p>
+  </div>
+
+  <div class="people-grid" *ngIf="!isLoading && people.length > 0">
+    <div class="person-card" *ngFor="let person of people">
+      <div class="person-avatar">
+        {{ person.name.charAt(0).toUpperCase() }}
+      </div>
+      <div class="person-info">
+        <h3 class="person-name">{{ person.name }}</h3>
+        <p class="person-id">ID: {{ person.personId }}</p>
+      </div>
+      <div class="card-actions">
+        <button class="btn-edit" (click)="openEditForm(person)" title="Edit">
+          ✏️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && people.length === 0">
+    <div class="empty-icon">👤</div>
+    <h2>No People Found</h2>
+    <p *ngIf="!searchName">Start by adding your first person to the system.</p>
+    <p *ngIf="searchName">No person found with name "{{ searchName }}"</p>
+    <button class="btn-primary" (click)="openCreateForm()">Add Person</button>
+  </div>
+
+  <app-person-form
+    [isOpen]="isFormOpen"
+    [person]="selectedPerson"
+    (close)="closeForm()"
+    (submit)="onSubmitPerson($event)">
+  </app-person-form>
+</div>
